@@ -1,67 +1,68 @@
 # Task 5 — Sales Prediction Using Python
 
-**Intern:** Aphile Ashley · **Track:** Data Science · **Status:** Not started —
-**blocked on the real dataset** (see `data/README.md`)
+**Intern:** Aphile Ashley Ngubeni · **Track:** Data Science · Oasis Infobyte (OIBSIP)<br>
+**Status:** In progress — I prepared and executed the analysis notebook on the genuine ISLR `Advertising.csv` file. I still need to place the source CSV in my repository, rerun the notebook from a fresh kernel in my `.venv`, review the outputs, and complete the remaining submission items.
 
 ## Objective
 
-Predict sales from TV, Radio and Newspaper advertising spend, comparing
-Linear Regression against at least one other regressor on the same test set.
+I predict Sales from TV, Radio, and Newspaper advertising budgets. I compare Linear Regression with a Random Forest Regressor using the same reproducible train/test split.
 
 ## Dataset and source
 
-- **Dataset:** the classic **Advertising.csv** (as suggested on the task card)
-- **Source:** **TODO — real CSV and source URL to be provided by me and recorded here**
-- **Expected file location:** `data/Advertising.csv` (see `data/README.md`)
-- **Status:** ⛔ No analysis requiring the file will be run until the real CSV
-  is in place. No fabricated rows will be used.
+- **Dataset:** The classic `Advertising.csv` used in *An Introduction to Statistical Learning*.
+- **Official resource page:** [ISLR resources](https://www.statlearning.com/resources-first-edition)
+- **Direct CSV:** [Advertising.csv](https://www.statlearning.com/s/Advertising.csv)
+- **Local path:** `DataScience-Task5-SalesPrediction/data/Advertising.csv`
+- The official file contains an unnamed first column that I verified is the sequence 1–200; I exclude it as a row index, not as a model feature.
+- The ISLR resource page provides the CSV link but does not state a separate CSV licence on that page. I cite the source and have not included the raw CSV in this copy kit. Before committing a raw copy, I will review applicable terms.
 
-## Tools and environment
+## Data inspection
 
-- Python 3, project `.venv`
-- pandas, numpy, matplotlib, seaborn, scikit-learn
-- Jupyter notebook: [`AphileAshley_Task5.ipynb`](AphileAshley_Task5.ipynb)
-
-## How to run
-
-1. Place the real CSV in `data/` following `data/README.md`
-2. Activate the project virtual environment
-3. Open `AphileAshley_Task5.ipynb`
-4. Restart the kernel and run all cells top to bottom
+- **Raw shape:** 200 rows × 5 columns (`Unnamed: 0`, `TV`, `radio`, `newspaper`, `sales`).
+- **Analysis fields:** TV, Radio, Newspaper, Sales.
+- **Missing values:** 0 in all analysis fields.
+- **Duplicate rows:** 0 in the analysis fields.
+- **Split:** 160 training markets and 40 held-out test markets (`test_size=0.20`, `random_state=42`).
 
 ## Methods
 
-- **TODO:** types, nulls, duplicates, descriptive stats, actual column names
-- **TODO:** check whether an `Unnamed: 0` column is only an index before deciding to remove it
-- **TODO:** features = TV, Radio, Newspaper; target = Sales
-- **TODO:** pair plot, per-channel scatter plots, correlation heatmap
-- **TODO:** reproducible train/test split
-- **TODO:** Linear Regression + at least one additional regressor (Random Forest Regressor or Polynomial Regression)
-- **TODO:** comparison on the same test set using MAE, RMSE and R²
-- **TODO:** residual plot for the selected model
-- **TODO:** channel impact discussed from actual coefficients / feature importances
+1. I checked the actual headers, data types, missing values, duplicates, and descriptive statistics.
+2. I verified and removed the sequential index column from the predictor set.
+3. I explored the data with a pair plot, three channel-versus-sales scatter plots, and a Pearson correlation heatmap.
+4. I fitted Linear Regression and a 300-tree Random Forest Regressor on the training data only.
+5. I evaluated both on the same held-out test set using MAE, RMSE, and R².
+6. I inspected a residual plot for the Random Forest selected on this split, and compared linear coefficients with Random Forest feature importances.
 
-## Findings
+## Findings from my 80/20 split
 
-> Filled in only after the notebook has been run on the real dataset.
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Linear Regression | 1.4608 | 1.7816 | 0.8994 |
+| Random Forest Regressor | 0.6131 | 0.7403 | 0.9826 |
 
-- **TODO:** model comparison numbers from my actual test results
-- **TODO:** selected model and why
-- **TODO:** channel discussion — predictive importance is reported as
-  *prediction*, not proof of causation
-- **TODO:** residual plot interpretation
+On this split, I selected the Random Forest because it had lower MAE and RMSE and higher R². This is a split-specific result; it does not guarantee the Random Forest will perform better on other samples.
+
+The simple correlations with Sales were approximately **0.782 for TV**, **0.576 for Radio**, and **0.228 for Newspaper**. In the fitted Linear Regression, the Radio coefficient was about **0.1892**, the TV coefficient about **0.0447**, and Newspaper about **0.0028**. The Random Forest importances were about **0.625 for TV**, **0.362 for Radio**, and **0.013 for Newspaper**. These are model-specific predictive associations, not proof that a channel caused a sales change.
 
 ## Limitations
 
-- **TODO:** what the models cannot establish (including causality)
-- **TODO:** dataset size / scope
-- **TODO:** improvements I would make with more time
+- I evaluated one 40-market holdout from a 200-row dataset; results can vary across splits.
+- I did not tune hyperparameters or perform repeated cross-validation.
+- The data is observational; coefficients, correlations, and feature importances do not establish causation.
+- This illustrative dataset may not represent current markets, so I would need relevant newer data to make present-day recommendations.
+
+## How I run the notebook
+
+1. I download the genuine `Advertising.csv` from the official ISLR link above and place it at `data/Advertising.csv`.
+2. From the repository root, I activate `.venv` and open `AphileAshley_Task5.ipynb` in PyCharm/Jupyter.
+3. I select the project `.venv` kernel, restart it, and run all cells from top to bottom.
+4. I review the generated figures in `DataScience-Task5-SalesPrediction/figures/` and check that the results match this README.
 
 ## Submission tracking
 
-- [ ] Real CSV obtained from its genuine source and source URL recorded above
-- [ ] Notebook runs end to end from a fresh kernel
-- [ ] Written interpretations completed by me
-- [ ] Screenshots / outputs saved as required
-- [ ] Demo video recorded (title card: full name, Data Science track, task title)
-- [ ] LinkedIn post published with tag + `#oasisinfobyte`
+- [ ] I placed and reviewed the genuine CSV in the local project and recorded its source
+- [ ] I reran the notebook end to end from a fresh kernel in my project `.venv`
+- [ ] I reviewed and saved the output figures in my local Task 5 folder
+- [ ] I completed my own interpretation/reflection after reviewing the outputs
+- [ ] I recorded the Task 5 demo (I plan to handle demos after the task analyses)
+- [ ] I published the LinkedIn post with the official tag and `#oasisinfobyte` (I plan to handle posts after the tasks)
