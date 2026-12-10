@@ -1,7 +1,8 @@
 # Task 2 — Unemployment Analysis with Python
 
-**Intern:** Aphile Ashley · **Track:** Data Science · **Status:** Not started —
-**blocked on the real dataset** (see `data/README.md`)
+**Intern:** Aphile Ashley · **Track:** Data Science · **Status:** Blocked —
+candidate dataset source found, but its usage terms are not verified. No CSV
+has been downloaded and no analysis has been run.
 
 ## Objective
 
@@ -11,11 +12,49 @@ compare pre- vs post-COVID averages with a clearly stated cutoff.
 
 ## Dataset and source
 
-- **Dataset:** "Unemployment in India" (as named on the Oasis Infobyte task card)
-- **Source:** **TODO — real CSV and source URL to be provided by me and recorded here**
-- **Expected file location:** `data/Unemployment in India.csv` (see `data/README.md`)
-- **Status:** ⛔ No analysis requiring the file will be run until the real CSV
-  is in place. No substitute dataset and no invented rows will be used.
+I searched for the official Oasis Infobyte Task 2 brief. The task-list text I
+could access — a Scribd copy of the "AICTE OASIS INFOBYTE SIP TASK LIST"
+(document 765230528) — contains the Task 2 wording and a "DOWNLOAD DATASET FROM
+HERE" link, but the accessible text did not expose that link's target. Several
+independent copies of the same task list name this candidate source:
+
+- **Candidate source:** <https://www.kaggle.com/datasets/gokulrajkmv/unemployment-in-india>
+- **Candidate file:** `Unemployment in India.csv`
+- **Expected local path:** `data/Unemployment in India.csv`
+
+I checked the Kaggle API metadata for that dataset. It reports:
+
+- **Title:** Unemployment in India
+- **Files listed:** `Unemployment in India.csv` and
+  `Unemployment_Rate_upto_11_2020.csv`
+- **Licence:** "Other (specified in description)"
+- **Source named in the description:** <https://unemploymentinindia.cmie.com/>
+
+The description does **not** state a usage licence or permission for reuse.
+The CMIE page currently displays "Site under reconstruction", so I could not
+verify terms there either. I therefore have **not** downloaded the CSV,
+inspected its headers, or run any analysis on it. The previously seen
+seven-column schema is still unverified and is not treated as authoritative.
+
+**Source status:** BLOCKED — candidate identified, but not approved for use. I need
+either an official Oasis Infobyte-hosted copy, explicit permission/terms for
+this exact dataset, or my own written confirmation that the Kaggle candidate
+may be used.
+
+## Pre/post-COVID cutoff
+
+The official task text I found does not specify a cutoff date. I have **not**
+used 1 March 2020 or any other date. A cutoff must be confirmed before the
+pre/post calculation is run.
+
+## What I did in this pass
+
+- Searched for the official Task 2 brief and dataset link.
+- Checked the candidate Kaggle dataset's metadata, licence label, file names,
+  and named source without downloading the CSV.
+- Replaced the Task 2 notebook scaffold with a source gate that stops before
+  reading data unless the source is approved and a cutoff is confirmed.
+- Recorded the source and data requirements in `data/README.md`.
 
 ## Tools and environment
 
@@ -25,41 +64,51 @@ compare pre- vs post-COVID averages with a clearly stated cutoff.
 
 ## How to run
 
-1. Place the real CSV in `data/` following `data/README.md`
-2. Activate the project virtual environment
-3. Open `AphileAshley_Task2.ipynb`
-4. Restart the kernel and run all cells top to bottom
+1. Read `data/README.md` and resolve the source/terms question.
+2. After the source is approved, place the real CSV at
+   `data/Unemployment in India.csv`.
+3. Activate the project virtual environment and open the notebook.
+4. Restart the kernel and run all cells top to bottom.
 
-## Methods
+For now the notebook stops at the source gate and does not read any data.
 
-- **TODO:** shape, column names/types, missing values, duplicates, descriptive stats
-- **TODO:** whitespace cleaning in column names/strings; date parsing with failed rows reported (not silently dropped)
-- **TODO:** region-wise mean unemployment rates
-- **TODO:** monthly trends for at least three regions
-- **TODO:** top ten regions
-- **TODO:** correlation heatmap (unemployment rate, employment rate, labour participation rate)
-- **TODO:** pre-/post-COVID comparison — **cutoff date to be confirmed with me before calculation**, with period counts shown and the definition labelled
+## Methods (planned, not run)
+
+- Inspect the actual shape, headers, types, missingness, duplicates, and
+  descriptive statistics after loading the real CSV.
+- Report the actual headers and map the real rate fields; do not assume column
+  names.
+- Strip whitespace from column names and string values; parse dates and report
+  failed conversions rather than silently dropping them.
+- Compute region-wise mean unemployment rates and the top ten regions.
+- Plot monthly trends for at least three regions.
+- Build a correlation heatmap for the actual unemployment, employment, and
+  labour-participation rate fields (only if the source contains a genuine
+  employment-rate field; no count will be substituted for a rate).
+- Compare pre- and post-COVID periods only after a confirmed cutoff, showing
+  period counts and labelling the definition.
 
 ## Findings
 
-> Filled in only after the notebook has been run on the real dataset.
-
-- **TODO:** written observation after every chart (mine, from actual outputs)
-- **TODO:** region-wise and monthly observations
-- **TODO:** pre/post comparison result with the confirmed cutoff
-- **NOTE:** descriptive comparisons and correlations are reported as
-  associations only — never as proof that COVID (or anything else) *caused*
-  the change.
+No findings yet. No data were loaded, so there are no charts, tables, or
+comparisons to report. I will fill this section only from actual notebook
+output after the source and cutoff are approved.
 
 ## Limitations
 
-- **TODO:** data coverage/gaps and any failed date conversions
-- **TODO:** what a before/after comparison cannot establish
-- **TODO:** what I would do differently with more data
+- The candidate source's usage terms are unverified, so the data coverage,
+  quality, and date-conversion failures are still unknown.
+- The official task instructions I found do not specify a COVID cutoff.
+- A before/after comparison would describe an association only; it would not
+  establish that COVID caused any change.
+- Any future conclusions will depend on the actual CSV's coverage and on how
+  failed date parses and missing values are handled.
 
 ## Submission tracking
 
-- [ ] Real CSV obtained from its genuine source and source URL recorded above
+- [ ] Real CSV obtained from an approved source and source URL/terms recorded
+- [ ] Source usage permission confirmed
+- [ ] CSV headers inspected and rate fields mapped
 - [ ] Notebook runs end to end from a fresh kernel
 - [ ] Written observation after every chart (mine)
 - [ ] Pre/post cutoff confirmed and labelled
