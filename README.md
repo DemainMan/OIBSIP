@@ -111,7 +111,7 @@ I mark individual items complete only after I have produced or checked them. A c
 - [x] The named Task 1, Task 2, and Task 5 notebooks are present
 - [ ] Review `requirements.txt` and `.gitignore` for final accuracy
 - [ ] Confirm that no credentials, `.venv`, `__pycache__`, or notebook checkpoints are in Git
-- [ ] Confirm whether the extra empty `DataScience-Task1-IrisFlowerClassification/Untitled.ipynb` is needed; remove it only after confirming it is unused
+- [x] Removed the unused empty `Untitled.ipynb`; the Task 1 work is in `AphileAshley_Task1.ipynb`
 
 ### Task 1 — Iris Flower Classification
 
@@ -171,4 +171,4 @@ One demo is required per task, according to the task-list workflow. Each video s
 
 ## Academic integrity
 
-I use tutor guidance and tool assistance only as allowed by the program rules. I report results from the real data used in each task, do not mix practice or synthetic data into internship datasets, and do not mark work complete before I have produced or checked it. Before final submission, I review the notebook methods and results so I can explain the work I am presenting.
+I use tutor guidance and tool assistance only as allowed by the program rules. For analyses I have run, I report results from the real data used and do not mix practice or synthetic data into internship datasets. I do not mark work complete before I have produced or checked it. Before final submission, I review the notebook methods and results so I can explain the work I am presenting.
