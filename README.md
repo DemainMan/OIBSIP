@@ -166,7 +166,7 @@ One demo is required per task, according to the task-list workflow. Each video s
 
 - [ ] Run every required notebook from a fresh kernel and quality-check the repository
 - [ ] Prepare the public `OIBSIP` link and demo links for the official form
-- [ ] Submit through the official Oasis Infobyte form by 15 November 2026
+- [ ] Submit through the official Oasis Infobyte form by 15 December 2026
 - [ ] Confirm with the cohort whether earlier task-level dates apply; the offer letter states a one-month period
 
 ## Academic integrity
